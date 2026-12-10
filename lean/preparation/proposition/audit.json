@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first prime hypothesis excludes centers zero, one and two before the divisor sum is relevant.",
+      "clause": "natural-quantifier",
+      "conclusion": "The consequent restricts the greatest common divisor for each center that meets all three hypotheses.",
+      "definitions": "The variable denotes the natural-number average of a possible twin-prime pair.",
+      "dependencies": "The Lean quantifier ranges over Mathlib natural numbers with no enumeration bound.",
+      "hypotheses": "Sequence membership is expressed by primality of both neighbors and of the greatest common divisor.",
+      "nonvacuity": "The center eighteen in the OEIS example belongs to the universal domain and meets all three conditions.",
+      "quantifiers": "Every natural number is a candidate under the universal quantifier. The conjecture applies to every term of the sequence.",
+      "scope_and_credit": "The universal scope belongs to Aied Sulaiman’s second conjecture. The fixed Trureturing declaration proves it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first condition forces the center to be at least three. At three the upper neighbor four fails the second condition.",
+      "clause": "prime-neighbors",
+      "conclusion": "The two neighbor conditions and the prime greatest common divisor condition together imply the disjunction.",
+      "definitions": "The two prime neighbors differ by two and their average is the center.",
+      "dependencies": "The dot notation for primality uses Nat.Prime. Both neighbor expressions use natural-number arithmetic.",
+      "hypotheses": "The lower and upper neighbors must each be prime. The Lean implications have separate predicates for them.",
+      "nonvacuity": "Seventeen and nineteen are prime and are the two neighbors of the source example eighteen.",
+      "quantifiers": "Both neighbor conditions refer to the same arbitrary natural number.",
+      "scope_and_credit": "The sequence description and the membership code supply these conditions for Aied Sulaiman’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every eligible center is positive, so its divisor sum is over a finite set of positive divisors.",
+      "clause": "divisor-sum",
+      "conclusion": "The same divisor sum appears in both alternatives of the conclusion.",
+      "definitions": "Exponent one means that each positive divisor contributes its first power, which is the divisor itself.",
+      "dependencies": "ArithmeticFunction.sigma at exponent one is the Mathlib divisor sum used in the fixed claim.",
+      "hypotheses": "The divisor sum is the second argument of Nat.gcd in the primality condition.",
+      "nonvacuity": "The divisors of eighteen are one, two, three, six, nine and eighteen. They sum to thirty-nine as in the source.",
+      "quantifiers": "The divisor sum is evaluated at the same arbitrary center as the neighboring-prime predicates.",
+      "scope_and_credit": "The OEIS example and its divisor-sum code agree with the reading of sigma in Aied Sulaiman’s entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition excludes the source’s center twelve because the greatest common divisor there is four.",
+      "clause": "prime-gcd",
+      "conclusion": "The two possible values refer to the same greatest common divisor tested for primality.",
+      "definitions": "Nat.gcd takes the center and its positive-divisor sum as its two arguments.",
+      "dependencies": "Nat.gcd and Nat.Prime give the greatest common divisor and the primality test on natural numbers.",
+      "hypotheses": "Primality of the greatest common divisor is required in addition to primality of both neighbors.",
+      "nonvacuity": "The greatest common divisor of eighteen and thirty-nine is the prime three, so the hypothesis can hold.",
+      "quantifiers": "The prime greatest common divisor condition is applied to each natural-number center.",
+      "scope_and_credit": "This condition comes from the A394757 sequence definition and applies to both conjectures in its COMMENTS.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each eligible center satisfies one alternative of the disjunction. Existence of centers with each value is outside this claim.",
+      "clause": "two-or-three",
+      "conclusion": "The two equalities express membership in the source set consisting of two and three.",
+      "definitions": "Both equalities concern the greatest common divisor of the center and the sum of its positive divisors.",
+      "dependencies": "The fixed result proves the defining claim with the same equality disjunction and the same Mathlib functions.",
+      "hypotheses": "The three prime conditions imply the disjunction in the direction stated by the source conjecture.",
+      "nonvacuity": "The source example with center eighteen satisfies the hypotheses and realizes the equality to three.",
+      "quantifiers": "The equality disjunction applies to every natural center satisfying the three primality conditions.",
+      "scope_and_credit": "The conclusion is Aied Sulaiman’s second conjecture in A394757. Trureturing supplied the later formal proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower neighbor is zero in Lean at centers zero and one and is one at center two. Both values fail primality.",
+      "clause": "subtraction-boundary",
+      "conclusion": "The subtraction convention preserves the implication and its two asserted values at every eligible center.",
+      "definitions": "Natural subtraction by one agrees with ordinary subtraction whenever the center is at least three.",
+      "dependencies": "The target uses natural subtraction and the usual lower bound for a prime natural number applies.",
+      "hypotheses": "The first prime condition already yields the lower bound because a natural prime is at least two.",
+      "nonvacuity": "At the source example eighteen both subtraction conventions give seventeen, which is prime.",
+      "quantifiers": "The same natural-number domain includes small centers that the prime conditions eliminate.",
+      "scope_and_credit": "The frozen README records this consequence of the source’s lower-neighbor condition in the Lean natural-number domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c5f9f8a24aeb5b63bd0e284e43d55c3929231cee7af8d729b03bf35f73349256",
+  "repository": "lean4human/L4H-20261210-230549-94F5-SulaimanA394757TwinPrimeSigmaGcdTwoOrThree",
+  "reviewer_operation": "site-review-MqRcPdiMMeoVf5BlJnW627H6_UBGId0d-VI0ljfEKUQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sequence description, both entries in COMMENTS, the worked examples, the membership code and the author line were compared with the frozen README and Lean target. The three prime conditions recover the source definition of a term, and the consequent is exactly the second conjecture. The separate divisibility conjecture and the related A394399 question have distinct conclusions. Aied Sulaiman is credited for the original question and Trureturing for the later formal proof.",
+  "source_digest": "151d889e24c72623bb6a082d367bbc8046109377538ca00150234e688b7b5fe4",
+  "target_id": "proposition"
+}
