@@ -24,6 +24,30 @@
           "value": "本题把孪生素数中心与其约数和的最大公约数在为素数时的取值限制在两个候选值内。"
         }
       },
+      "review": {
+        "boundary_cases": "At centers zero, one and two, natural subtraction by one gives zero, zero and one, respectively. Each fails the first prime condition. At three the upper neighbor is four and fails the second prime condition.",
+        "correspondence": {
+          "conclusion": "Under those three hypotheses the greatest common divisor equals two or equals three, exactly as in the second OEIS conjecture.",
+          "correspondence": "The three Lean hypotheses express membership in the source sequence for an arbitrary center. The Lean disjunction expresses membership in the two-element set of claimed values.",
+          "definitions": "A twin-prime center has prime neighbors one below and one above it. The divisor sum sums all positive divisors of the center. The Lean functions are ArithmeticFunction.sigma at exponent one and Nat.gcd.",
+          "hypotheses": "For an arbitrary natural number, the target assumes primality of its lower neighbor, its upper neighbor and its greatest common divisor with its divisor sum.",
+          "reviewer": "site-review-MqRcPdiMMeoVf5BlJnW627H6_UBGId0d-VI0ljfEKUQ",
+          "scope": "The second conjecture of A394757 concerns the values of the prime greatest common divisor. Its first conjecture concerns divisibility of the center by eighteen. A394399 concerns twice-square centers when the greatest common divisor equals three.",
+          "source_statement": "The OEIS entry defines the terms as twin-prime centers whose greatest common divisor with their divisor sum is prime. Its second conjecture in COMMENTS puts that common divisor in the set consisting of two and three."
+        },
+        "dependencies": "The proposition uses Mathlib natural-number primes, natural-number greatest common divisors and the arithmetic divisor sum at exponent one. The fixed Trureturing result supplies the full implication.",
+        "domains": "The center and its divisors are natural numbers. At every eligible center the divisors are positive and finite in number. The lower prime neighbor bounds the center below by three.",
+        "evidence": {
+          "audit_sha256": "a2dae2db2a7cf11c2fe22f816a4bd2f29830c7be3035f4d3db16b5c8ad547104",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c5f9f8a24aeb5b63bd0e284e43d55c3929231cee7af8d729b03bf35f73349256"
+        },
+        "nonvacuity": "The OEIS example at eighteen has prime neighbors seventeen and nineteen. Its divisor sum is thirty-nine and its greatest common divisor with eighteen is the prime three.",
+        "preparer": "site-publication-701daedc527d1479f6eb887dca78775c4b786370",
+        "reviewer": "site-review-MqRcPdiMMeoVf5BlJnW627H6_UBGId0d-VI0ljfEKUQ",
+        "source_sha256": "151d889e24c72623bb6a082d367bbc8046109377538ca00150234e688b7b5fe4",
+        "target_digest": "c48b6e184176d7e61e67b4107813fc7ece9446652ee29a00004be5933a36b1b3"
+      },
       "source": {
         "authors": [
           "Aied Sulaiman"
@@ -34,7 +58,7 @@
         "revision": "701daedc527d1479f6eb887dca78775c4b786370",
         "sha256": "151d889e24c72623bb6a082d367bbc8046109377538ca00150234e688b7b5fe4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c48b6e184176d7e61e67b4107813fc7ece9446652ee29a00004be5933a36b1b3"
     }
   }
