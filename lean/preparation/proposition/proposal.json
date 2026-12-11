@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every natural number $k$",
+      "id": "natural-quantifier",
+      "lean_fragment": "∀ k : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$k-1$ and $k+1$ are both prime",
+      "id": "prime-neighbors",
+      "lean_fragment": "(k - 1).Prime → (k + 1).Prime →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\sigma(k)=\\sum_{d\\mid k,\\,d>0}d$ is the sum of the positive divisors of $k$.",
+      "id": "divisor-sum",
+      "lean_fragment": "ArithmeticFunction.sigma 1 k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\gcd(k,\\sigma(k))$ is prime",
+      "id": "prime-gcd",
+      "lean_fragment": "(Nat.gcd k (ArithmeticFunction.sigma 1 k)).Prime →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\gcd(k,\\sigma(k))=2 \\quad\\text{or}\\quad \\gcd(k,\\sigma(k))=3.$$",
+      "id": "two-or-three",
+      "lean_fragment": "Nat.gcd k (ArithmeticFunction.sigma 1 k) = 2 ∨\n      Nat.gcd k (ArithmeticFunction.sigma 1 k) = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Primality of $k-1$ forces $k\\ge 3$, so ordinary subtraction and natural-number subtraction agree for every eligible center.",
+      "id": "subtraction-boundary",
+      "lean_fragment": "(k - 1).Prime →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-701daedc527d1479f6eb887dca78775c4b786370",
+  "reading": {
+    "en": {
+      "contribution": "The target ranges over every natural-number center. When both neighbors and the greatest common divisor with the divisor sum are prime, it asserts that the greatest common divisor equals two or three.",
+      "credit": "Aied Sulaiman proposed the conjecture in OEIS entry A394757. Theorem 1.2 of the Trureturing Blueprint records the Lean proof of the full implication.",
+      "motivation": "The conjecture identifies which primes can occur as the greatest common divisor of a twin-prime center and the sum of its positive divisors.",
+      "statement": "Prove that for every natural number $k$ such that $k-1$ and $k+1$ are both prime and $\\gcd(k,\\sigma(k))$ is prime,\n\n$$\\gcd(k,\\sigma(k))=2 \\quad\\text{or}\\quad \\gcd(k,\\sigma(k))=3.$$",
+      "title": "A prime divisor-sum gcd at a twin-prime center is two or three"
+    },
+    "zh": {
+      "contribution": "形式化目标覆盖每个自然数中心。若中心左右各差一的数都是素数，而且中心与其正约数之和的最大公约数也是素数，则该最大公约数等于二或三。",
+      "credit": "Aied Sulaiman 在整数数列在线百科全书的 A394757 条目中提出这项猜想。Trureturing 的 Blueprint 定理 1.2 登记了该全称蕴含命题的 Lean 证明。",
+      "motivation": "本猜想考察孪生素数的中心与该中心的所有正约数之和，确定两者的最大公约数在为素数时有哪些可能取值。",
+      "statement": "证明对每个自然数 $k$，若 $k-1$ 和 $k+1$ 都是素数，且 $\\gcd(k,\\sigma(k))$ 也是素数，则\n\n$$\\gcd(k,\\sigma(k))=2 \\quad\\text{或}\\quad \\gcd(k,\\sigma(k))=3.$$",
+      "title": "孪生素数中心与其约数和的最大公约数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-230549-94F5-SulaimanA394757TwinPrimeSigmaGcdTwoOrThree",
+  "review_scope": {
+    "boundary_cases": "At centers zero, one and two, natural subtraction by one gives zero, zero and one, respectively. Each fails the first prime condition. At three the upper neighbor is four and fails the second prime condition.",
+    "correspondence": {
+      "conclusion": "Under those three hypotheses the greatest common divisor equals two or equals three, exactly as in the second OEIS conjecture.",
+      "correspondence": "The three Lean hypotheses express membership in the source sequence for an arbitrary center. The Lean disjunction expresses membership in the two-element set of claimed values.",
+      "definitions": "A twin-prime center has prime neighbors one below and one above it. The divisor sum sums all positive divisors of the center. The Lean functions are ArithmeticFunction.sigma at exponent one and Nat.gcd.",
+      "hypotheses": "For an arbitrary natural number, the target assumes primality of its lower neighbor, its upper neighbor and its greatest common divisor with its divisor sum.",
+      "reviewer": "site-review-MqRcPdiMMeoVf5BlJnW627H6_UBGId0d-VI0ljfEKUQ",
+      "scope": "The second conjecture of A394757 concerns the values of the prime greatest common divisor. Its first conjecture concerns divisibility of the center by eighteen. A394399 concerns twice-square centers when the greatest common divisor equals three.",
+      "source_statement": "The OEIS entry defines the terms as twin-prime centers whose greatest common divisor with their divisor sum is prime. Its second conjecture in COMMENTS puts that common divisor in the set consisting of two and three."
+    },
+    "dependencies": "The proposition uses Mathlib natural-number primes, natural-number greatest common divisors and the arithmetic divisor sum at exponent one. The fixed Trureturing result supplies the full implication.",
+    "domains": "The center and its divisors are natural numbers. At every eligible center the divisors are positive and finite in number. The lower prime neighbor bounds the center below by three.",
+    "nonvacuity": "The OEIS example at eighteen has prime neighbors seventeen and nineteen. Its divisor sum is thirty-nine and its greatest common divisor with eighteen is the prime three.",
+    "preparer": "site-publication-701daedc527d1479f6eb887dca78775c4b786370",
+    "reviewer": "site-review-MqRcPdiMMeoVf5BlJnW627H6_UBGId0d-VI0ljfEKUQ",
+    "source_sha256": "151d889e24c72623bb6a082d367bbc8046109377538ca00150234e688b7b5fe4",
+    "target_digest": "c48b6e184176d7e61e67b4107813fc7ece9446652ee29a00004be5933a36b1b3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aied Sulaiman"
+    ],
+    "locator": "OEIS A394757, sequence description and the second conjecture in COMMENTS.",
+    "path": "README.md",
+    "prior_credit": "Aied Sulaiman is the credited author of the OEIS entry. Trureturing's Theorem 1.2 gives a Lean proof of the full conjecture.",
+    "revision": "701daedc527d1479f6eb887dca78775c4b786370",
+    "sha256": "151d889e24c72623bb6a082d367bbc8046109377538ca00150234e688b7b5fe4"
+  },
+  "source_digest": "151d889e24c72623bb6a082d367bbc8046109377538ca00150234e688b7b5fe4",
+  "sources": {
+    "README.md": {
+      "sha256": "151d889e24c72623bb6a082d367bbc8046109377538ca00150234e688b7b5fe4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, (k - 1).Prime → (k + 1).Prime →\n    (Nat.gcd k (ArithmeticFunction.sigma 1 k)).Prime →\n    Nat.gcd k (ArithmeticFunction.sigma 1 k) = 2 ∨\n      Nat.gcd k (ArithmeticFunction.sigma 1 k) = 3\n",
+    "state": "preparing",
+    "target_digest": "c48b6e184176d7e61e67b4107813fc7ece9446652ee29a00004be5933a36b1b3"
+  },
+  "target_id": "proposition"
+}
